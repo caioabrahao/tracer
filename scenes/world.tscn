@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://di0p2q2kuu4yg"]
 
 [ext_resource type="PackedScene" uid="uid://bfhj51tyqke05" path="res://scenes/tracer/Tracer.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://2dpf5s7f1t8o" path="res://scenes/dummy.tscn" id="2_rwgxs"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_m2va7"]
+size = Vector2(50, 50)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxha2"]
 albedo_color = Color(0.3854925, 0.38549247, 0.38549247, 1)
@@ -31,11 +33,11 @@ ambient_light_color = Color(0.56773573, 0.95119876, 0.9491748, 1)
 [node name="terrain" type="StaticBody3D" parent="." unique_id=152675520]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="terrain" unique_id=920788313]
-transform = Transform3D(4.692378, 0, 0, 0, 1, 0, 0, 0, 6.4995065, 0, 0, 0)
 mesh = SubResource("PlaneMesh_m2va7")
 surface_material_override/0 = SubResource("StandardMaterial3D_oxha2")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="terrain" unique_id=1899454369]
+visible = false
 shape = SubResource("WorldBoundaryShape3D_t2dwb")
 
 [node name="wall" type="StaticBody3D" parent="." unique_id=903019633]
@@ -57,3 +59,12 @@ sky_mode = 2
 
 [node name="Tracer" parent="." unique_id=1405259195 instance=ExtResource("1_nnsk1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4573114, 0)
+
+[node name="Dummy" parent="." unique_id=2107888480 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 0)
+
+[node name="Dummy2" parent="." unique_id=2072523834 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 2.9371133)
+
+[node name="Dummy3" parent="." unique_id=487368887 instance=ExtResource("2_rwgxs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 5.72956)

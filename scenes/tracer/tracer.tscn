@@ -1,5 +1,12 @@
 [gd_scene format=3 uid="uid://bfhj51tyqke05"]
 
 [ext_resource type="PackedScene" uid="uid://cq4vmsiqexyn0" path="res://scenes/player.tscn" id="1_dm130"]
+[ext_resource type="PackedScene" uid="uid://clmvcpjvpwv2e" path="res://scenes/tracer/tracer_pistols.tscn" id="2_hdj2n"]
 
 [node name="Tracer" unique_id=1405259195 instance=ExtResource("1_dm130")]
+
+[node name="TracerPistols" parent="Head/Camera3D/Hands" parent_id_path=PackedInt32Array(1733329028) index="0" unique_id=1209169541 instance=ExtResource("2_hdj2n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22773433, -0.7301097)
+damage = null
+fire_rate = null
+range = null

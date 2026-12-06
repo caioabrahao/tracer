@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://clmvcpjvpwv2e"]
 
+[ext_resource type="Script" uid="uid://yrbor0gx0yo2" path="res://scripts/tracer_pistols.gd" id="1_vhwer"]
 [ext_resource type="Material" uid="uid://c2thfjcsxrajn" path="res://materials/gun_mat.tres" id="2_t84bm"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_en816"]
@@ -10,7 +11,74 @@ size = Vector3(0.1, 0.24521485, 0.24326172)
 material = ExtResource("2_t84bm")
 size = Vector3(0.1, 0.117053226, 0.3)
 
+[sub_resource type="Animation" id="Animation_vhwer"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../LeftPistol:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1kfad"]
+resource_name = "left_recoil"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../LeftPistol:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.08726646, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bvkdo"]
+resource_name = "right_recoil"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.08726646, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s6wjb"]
+_data = {
+&"RESET": SubResource("Animation_vhwer"),
+&"left_recoil": SubResource("Animation_1kfad"),
+&"right_recoil": SubResource("Animation_bvkdo")
+}
+
 [node name="TracerPistols" type="Node3D" unique_id=1209169541]
+script = ExtResource("1_vhwer")
 
 [node name="RightPistol" type="Node3D" parent="." unique_id=105997845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
@@ -51,3 +119,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09147339, -0.21274178)
 layers = 2
 cast_shadow = 0
 mesh = SubResource("BoxMesh_pm0g7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2131531864]
+root_node = NodePath("../RightPistol")
+libraries/ = SubResource("AnimationLibrary_s6wjb")

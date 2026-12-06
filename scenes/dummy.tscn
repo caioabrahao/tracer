@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://2dpf5s7f1t8o"]
+
+[ext_resource type="Script" uid="uid://due4c46ni77dk" path="res://scripts/dummy.gd" id="1_kre8v"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3qfmy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2dwb"]
+albedo_color = Color(0.83256626, 0.3277587, 0.31641677, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kre8v"]
+material = SubResource("StandardMaterial3D_t2dwb")
+
+[node name="Dummy" type="CharacterBody3D" unique_id=2107888480]
+script = ExtResource("1_kre8v")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=217209916]
+shape = SubResource("CapsuleShape3D_3qfmy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1041224459]
+layers = 1023
+mesh = SubResource("CapsuleMesh_kre8v")
