@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bfhj51tyqke05"]
+
+[ext_resource type="PackedScene" uid="uid://cq4vmsiqexyn0" path="res://scenes/player.tscn" id="1_dm130"]
+
+[node name="Tracer" unique_id=1405259195 instance=ExtResource("1_dm130")]

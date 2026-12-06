@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://clmvcpjvpwv2e"]
+
+[ext_resource type="Material" uid="uid://c2thfjcsxrajn" path="res://materials/gun_mat.tres" id="2_t84bm"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_en816"]
+material = ExtResource("2_t84bm")
+size = Vector3(0.1, 0.24521485, 0.24326172)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pm0g7"]
+material = ExtResource("2_t84bm")
+size = Vector3(0.1, 0.117053226, 0.3)
+
+[node name="TracerPistols" type="Node3D" unique_id=1209169541]
+
+[node name="RightPistol" type="Node3D" parent="." unique_id=105997845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Muzzle" type="Marker3D" parent="RightPistol" unique_id=707367659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.094288394, -0.3694053)
+
+[node name="Mesh" type="Node3D" parent="RightPistol" unique_id=297130505]
+
+[node name="handle2" type="MeshInstance3D" parent="RightPistol/Mesh" unique_id=1818982438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027392581, 0.028369144)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("BoxMesh_en816")
+
+[node name="barrel2" type="MeshInstance3D" parent="RightPistol/Mesh" unique_id=1040079065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09147339, -0.21274178)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("BoxMesh_pm0g7")
+
+[node name="LeftPistol" type="Node3D" parent="." unique_id=542807622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="Muzzle" type="Marker3D" parent="LeftPistol" unique_id=96791002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.094288394, -0.3694053)
+
+[node name="Mesh" type="Node3D" parent="LeftPistol" unique_id=37234329]
+
+[node name="handle2" type="MeshInstance3D" parent="LeftPistol/Mesh" unique_id=2010948319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.027392581, 0.028369144)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("BoxMesh_en816")
+
+[node name="barrel2" type="MeshInstance3D" parent="LeftPistol/Mesh" unique_id=390691500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09147339, -0.21274178)
+layers = 2
+cast_shadow = 0
+mesh = SubResource("BoxMesh_pm0g7")

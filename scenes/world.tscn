@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://di0p2q2kuu4yg"]
 
-[ext_resource type="PackedScene" uid="uid://cq4vmsiqexyn0" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="PackedScene" uid="uid://bfhj51tyqke05" path="res://scenes/tracer/Tracer.tscn" id="1_nnsk1"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_m2va7"]
 
@@ -28,9 +28,6 @@ ambient_light_color = Color(0.56773573, 0.95119876, 0.9491748, 1)
 
 [node name="World" type="Node3D" unique_id=2005639438]
 
-[node name="Player" parent="." unique_id=1405259195 instance=ExtResource("1_nnsk1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0850854, 0)
-
 [node name="terrain" type="StaticBody3D" parent="." unique_id=152675520]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="terrain" unique_id=920788313]
@@ -57,3 +54,6 @@ environment = SubResource("Environment_t2dwb")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=186880677]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.367563, 88.0417)
 sky_mode = 2
+
+[node name="Tracer" parent="." unique_id=1405259195 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4573114, 0)

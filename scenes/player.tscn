@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://cq4vmsiqexyn0"]
 
 [ext_resource type="Script" uid="uid://b6t2pt7hpvoio" path="res://scripts/AbilityController.gd" id="1_3vyb7"]
-[ext_resource type="Script" uid="uid://l2wiutc5j38u" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="PackedScene" uid="uid://bmwppb0yqioup" path="res://scenes/gun.tscn" id="2_qhqgy"]
+[ext_resource type="Script" uid="uid://vx2lmj01fl6p" path="res://scripts/Tracer.gd" id="1_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oxha2"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_m2va7"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1405259195]
-script = ExtResource("1_g2els")
+script = ExtResource("1_qhqgy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1326612408]
 shape = SubResource("CapsuleShape3D_oxha2")
@@ -20,13 +19,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64831185, 0)
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=2090822524]
 cull_mask = 1048061
 
-[node name="WeaponHolder" type="Node3D" parent="Head/Camera3D" unique_id=1733329028]
+[node name="Hands" type="Node3D" parent="Head/Camera3D" unique_id=1733329028]
 
-[node name="gun" parent="Head/Camera3D/WeaponHolder" unique_id=1873725699 instance=ExtResource("2_qhqgy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6038945, -0.27206355, -0.6411344)
-
-[node name="gun2" parent="Head/Camera3D/WeaponHolder" unique_id=819441958 instance=ExtResource("2_qhqgy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.604, -0.272, -0.641)
+[node name="HitscanRay" type="RayCast3D" parent="Head/Camera3D" unique_id=231291613]
+target_position = Vector3(0, 0, -50)
 
 [node name="AbilityController" type="Node" parent="." unique_id=995180326]
 script = ExtResource("1_3vyb7")
@@ -49,6 +45,7 @@ stretch = true
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(1152, 648)
+render_target_update_mode = 4
 
 [node name="ViewmodelCamera" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=2087569413]
 cull_mask = 1047554

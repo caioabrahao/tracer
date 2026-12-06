@@ -1,3 +1,5 @@
+class_name PlayerController
+
 extends CharacterBody3D
 
 @export var walk_speed := 5.0
@@ -9,7 +11,7 @@ extends CharacterBody3D
 @onready var camera: Camera3D = $Head/Camera3D
 @onready var viewmodel_camera: Camera3D = $SubViewportContainer/SubViewport/ViewmodelCamera
 
-@onready var hands: Node3D = $Head/Camera3D/WeaponHolder
+@onready var hands: Node3D = $Head/Camera3D/Hands
 var sway_amount := 0.001
 var sway_smooth := 18.0
 var default_hands_pos: Vector3
@@ -55,6 +57,4 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	# Keep the viewmodel camera locked to the main camera's exact position and rotation
 	viewmodel_camera.global_transform = camera.global_transform
-	
-	# Optional: Keep FOV synced if you zoom or sprint
 	viewmodel_camera.fov = camera.fov
