@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://di0p2q2kuu4yg"]
+
+[ext_resource type="PackedScene" uid="uid://cq4vmsiqexyn0" path="res://scenes/player.tscn" id="1_nnsk1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_m2va7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxha2"]
+albedo_color = Color(0.3854925, 0.38549247, 0.38549247, 1)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_t2dwb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_t2dwb"]
+size = Vector3(6.9365234, 4.3272705, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m2va7"]
+size = Vector3(7.0703125, 4.399414, 1.2070313)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oxha2"]
+
+[sub_resource type="Sky" id="Sky_m2va7"]
+sky_material = SubResource("ProceduralSkyMaterial_oxha2")
+
+[sub_resource type="Environment" id="Environment_t2dwb"]
+background_mode = 2
+sky = SubResource("Sky_m2va7")
+ambient_light_source = 3
+ambient_light_color = Color(0.56773573, 0.95119876, 0.9491748, 1)
+
+[node name="World" type="Node3D" unique_id=2005639438]
+
+[node name="Player" parent="." unique_id=1405259195 instance=ExtResource("1_nnsk1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0850854, 0)
+
+[node name="terrain" type="StaticBody3D" parent="." unique_id=152675520]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="terrain" unique_id=920788313]
+transform = Transform3D(4.692378, 0, 0, 0, 1, 0, 0, 0, 6.4995065, 0, 0, 0)
+mesh = SubResource("PlaneMesh_m2va7")
+surface_material_override/0 = SubResource("StandardMaterial3D_oxha2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="terrain" unique_id=1899454369]
+shape = SubResource("WorldBoundaryShape3D_t2dwb")
+
+[node name="wall" type="StaticBody3D" parent="." unique_id=903019633]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="wall" unique_id=2020241153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6636353, -4.8631687)
+mesh = SubResource("BoxMesh_t2dwb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="wall" unique_id=2123505919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.699707, -4.873291)
+shape = SubResource("BoxShape3D_m2va7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1859902107]
+environment = SubResource("Environment_t2dwb")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=186880677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.367563, 88.0417)
+sky_mode = 2
